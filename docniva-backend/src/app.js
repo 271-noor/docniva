@@ -12,8 +12,8 @@ import { razorpayWebhook } from "./controllers/payment/webhookController.js";
 import patientRoutes from "./routes/patientRoutes.js";
 import doctorRoutes from "./routes/doctorRoutes.js";
 import appointmentRoutes from "./routes/appointmentRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 import doctorScheduleRoutes from "./routes/doctorScheduleRoutes.js";
-// import adminRoutes from "./routes/adminRoutes.js"; // admin step me
 
 const app = express();
 const isProd = process.env.NODE_ENV === "production";
@@ -104,7 +104,10 @@ const paymentLimiter = makeLimiter({
 });
 
 app.use("/api", apiLimiter);
-app.use(["/api/patients/login", "/api/doctors/login"], loginLimiter);
+app.use(
+  ["/api/patients/login", "/api/doctors/login", "/api/admin/login"],
+  loginLimiter
+);
 app.use(["/api/patients/register", "/api/doctors/register"], registerLimiter);
 app.use(
   [
@@ -131,7 +134,7 @@ app.use("/api/patients", patientRoutes);
 app.use("/api/doctors/schedule", doctorScheduleRoutes);
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/appointments", appointmentRoutes);
-// app.use("/api/admin", adminRoutes);
+app.use("/api/admin", adminRoutes);
 
 // ---------- 404 ----------
 app.use((req, res) => {
